@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#2347d9"/>
+  <path d="M6 7h2M7 6v2M24 7h2M25 6v2M6 25h2M7 24v2M24 25h2M25 24v2" stroke="#ffffff" stroke-width="1"/>
+  <text x="16" y="21" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#ffffff">MJ</text>
+</svg>

@@ -1,0 +1,33 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  variant?: 'primary' | 'dark' | 'outline';
+  /** Glifo final en mono: → acción interna, ↗ enlace externo */
+  glyph?: '→' | '↗' | '↓';
+}
+
+const { href, variant = 'primary', glyph, class: className, ...rest } = Astro.props;
+const external = /^https?:\/\//.test(href);
+
+const variants = {
+  primary: 'bg-blueprint text-on-blueprint hover:bg-blueprint-hover',
+  dark: 'bg-ink text-sheet hover:bg-blueprint',
+  outline: 'bg-sheet text-blueprint ring-1 ring-inset ring-blueprint hover:text-blueprint-hover hover:ring-blueprint-hover',
+};
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-flex min-h-[46px] items-center justify-center gap-2 px-5 text-[15px] leading-tight font-semibold no-underline transition-colors duration-150',
+    variants[variant],
+    className,
+  ]}
+  {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
+  {...rest}
+>
+  <slot />
+  {glyph && <span class="font-mono" aria-hidden="true">{glyph}</span>}
+</a>
