@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   // Cambia esta URL si el portafolio pasa a otro dominio
-  site: 'https://portafolio-nu-ecru-27.vercel.app',
+  site: 'https://manueljauregui.vercel.app',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

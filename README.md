@@ -2,14 +2,14 @@
 
 Portafolio personal con forma de **archivo de proyectos**: el trabajo aparece primero, se filtra por categoría y cada proyecto se despliega como una ficha técnica. Está diseñado primero para móvil.
 
-**Demo en vivo:** [portafolio-nu-ecru-27.vercel.app](https://portafolio-nu-ecru-27.vercel.app/)
+**Demo en vivo:** [manueljauregui.vercel.app](https://manueljauregui.vercel.app/)
 
 ## Stack
 
 - [Astro 7](https://astro.build) (sitio estático, sin JavaScript de framework en el cliente)
 - [Tailwind CSS v4](https://tailwindcss.com)
-- IBM Plex Sans y Plex Mono, servidas desde el propio sitio con Fontsource
-- Sistema visual **Plano**: tokens en [`src/styles/global.css`](src/styles/global.css), con tema claro y tema oscuro "Plano azul"
+- Space Grotesk (títulos), Inter (texto) y JetBrains Mono (datos), servidas desde el propio sitio con Fontsource
+- Sistema visual **Plano**: tokens en [`src/styles/global.css`](src/styles/global.css), con tema claro y tema oscuro "Plano noche", en morado
 
 ## Correr localmente
 

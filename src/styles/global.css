@@ -1,42 +1,44 @@
 @import "tailwindcss";
 
-/* Tema oscuro "Plano azul": se activa con data-theme="dark" en <html> */
+/* Tema oscuro "Plano noche": se activa con data-theme="dark" en <html> */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* ---------- Tokens del sistema Plano (tema claro) ---------- */
+/* ---------- Tokens del sistema Plano, versión morada (tema claro) ----------
+   "blueprint" es el color de marca: aquí, violeta. */
 @theme {
-  --color-paper: #eef2f7;
+  --color-paper: #f2f0f8;
   --color-sheet: #ffffff;
-  --color-ink: #0f1e45;
-  --color-body: #24324f;
-  --color-muted: #56627a;
-  --color-line: #b8c4da;
-  --color-dash: #8c9bb8;
-  --color-grid-line: rgb(35 71 217 / 0.07);
-  --color-blueprint: #2347d9;
-  --color-blueprint-hover: #1a37b0;
+  --color-ink: #1e1238;
+  --color-body: #352b4f;
+  --color-muted: #635a78;
+  --color-line: #cfc8e0;
+  --color-dash: #a39bbd;
+  --color-grid-line: rgb(107 59 217 / 0.07);
+  --color-blueprint: #6b3bd9;
+  --color-blueprint-hover: #5329b8;
   --color-on-blueprint: #ffffff;
   --color-marker: #d9541a;
 
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
 
   --spacing-grid: 24px;
 }
 
-/* ---------- Tema "Plano azul" ---------- */
+/* ---------- Tema oscuro "Plano noche" ---------- */
 [data-theme="dark"] {
-  --color-paper: #0b1630;
-  --color-sheet: #12214a;
-  --color-ink: #e8eef9;
-  --color-body: #c3cee4;
-  --color-muted: #8e9cbb;
-  --color-line: #2a3d6e;
-  --color-dash: #3d5590;
-  --color-grid-line: rgb(140 170 255 / 0.08);
-  --color-blueprint: #7c9bff;
-  --color-blueprint-hover: #a3b9ff;
-  --color-on-blueprint: #0b1630;
+  --color-paper: #140b2b;
+  --color-sheet: #1e1440;
+  --color-ink: #eee9fa;
+  --color-body: #cec5e6;
+  --color-muted: #9d93ba;
+  --color-line: #382b63;
+  --color-dash: #4f3f85;
+  --color-grid-line: rgb(169 139 255 / 0.08);
+  --color-blueprint: #a98bff;
+  --color-blueprint-hover: #c4b0ff;
+  --color-on-blueprint: #140b2b;
   --color-marker: #ff8a50;
   color-scheme: dark;
 }
@@ -53,17 +55,18 @@
 /* Estilos mono de datos */
 @utility text-label {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.4;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 @utility text-meta {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.4;
+  letter-spacing: 0.02em;
 }
 
 @layer base {

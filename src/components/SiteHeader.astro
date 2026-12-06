@@ -19,7 +19,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         type="button"
         data-theme-toggle
         class="min-h-11 px-2 text-meta text-ink hover:text-blueprint"
-        aria-label="Cambiar a tema Plano azul"
+        aria-label="Cambiar a tema oscuro"
       >
         [ <span data-theme-label>CLARO</span> ]
       </button>
@@ -30,7 +30,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </nav>
 
   <p class="mt-7 text-label text-blueprint lg:mt-16">{profile.name} · {profile.role}</p>
-  <h1 class="mt-1.5 text-[40px] leading-[1.02] font-semibold tracking-[-0.03em] lg:text-[64px] lg:leading-none">
+  <h1 class="mt-2 font-display text-[48px] leading-[0.98] font-semibold tracking-[-0.04em] lg:text-[80px] lg:leading-[0.95]">
     Lo que he construido
   </h1>
   <p class="mt-3 text-label text-muted">
@@ -46,9 +46,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   const paint = () => {
     const dark = root.dataset.theme === 'dark';
-    if (label) label.textContent = dark ? 'AZUL' : 'CLARO';
-    button?.setAttribute('aria-label', dark ? 'Cambiar a tema claro' : 'Cambiar a tema Plano azul');
-    meta?.setAttribute('content', dark ? '#0b1630' : '#eef2f7');
+    if (label) label.textContent = dark ? 'NOCHE' : 'CLARO';
+    button?.setAttribute('aria-label', dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    meta?.setAttribute('content', dark ? '#140b2b' : '#f2f0f8');
   };
 
   button?.addEventListener('click', () => {

@@ -2,17 +2,17 @@
 export const profile = {
   name: 'Manuel Jauregui',
   initials: 'MJ',
-  role: 'Frontend + Odoo',
+  role: 'Frontend Developer',
   statement:
-    'Estudiante de Análisis de Sistemas y desarrollador frontend autodidacta. Construyo interfaces limpias y módulos personalizados para Odoo 18. Aprendo haciendo: cada proyecto tiene un propósito real.',
+    'Me estoy formando como analista de sistemas y como desarrollador frontend. Construyo interfaces limpias y también módulos personalizados para Odoo 19. Aprendo haciendo: cada proyecto tiene un propósito real.',
   email: 'jaureguiimanuel07@gmail.com',
   github: 'https://github.com/JManuel198',
   githubLabel: 'github.com/JManuel198',
   spec: [
-    { key: 'Formación', value: 'Análisis de Sistemas' },
-    { key: 'Enfoque', value: 'Interfaces web · Módulos Odoo 18' },
-    { key: 'Stack', value: 'HTML, CSS, Python, Odoo 18, XML, Git' },
-    { key: 'En curso', value: 'JavaScript, Odoo avanzado', marker: true },
+    { key: 'Formación', value: 'Analista de Sistemas · Desarrollador frontend' },
+    { key: 'Enfoque', value: 'Interfaces web · Módulos Odoo 19' },
+    { key: 'Lenguajes', value: 'HTML, CSS, Python, Odoo 19, XML, Git' },
+    { key: 'En curso', value: 'JavaScript, TypeScript, Tailwind, Astro', marker: true },
   ],
 } as const;
 

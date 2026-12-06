@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
 
 <Layout
   title={`${profile.name} — Portafolio`}
-  description="Archivo de proyectos de Manuel Jauregui: interfaces web y módulos personalizados para Odoo 18."
+  description="Archivo de proyectos de Manuel Jauregui: interfaces web y módulos personalizados para Odoo 19."
 >
   <SiteHeader projectCount={projects.length} kindCount={kindCount} />
   <main>
@@ -23,9 +23,6 @@ const year = new Date().getFullYear();
     <ProfileContact />
   </main>
   <footer class="mx-auto mt-16 max-w-[1200px] px-5 lg:px-12">
-    <div class="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-ink py-6 text-meta text-muted">
-      <span>© {year} {profile.name}</span>
-      <span>Astro + Tailwind · Sistema Plano</span>
-    </div>
+    <p class="m-0 border-t border-ink py-6 text-center text-meta text-muted">© {year} {profile.name}</p>
   </footer>
 </Layout>
