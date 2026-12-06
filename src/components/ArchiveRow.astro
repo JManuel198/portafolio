@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Button from './Button.astro';
+import SpecTable from './SpecTable.astro';
+import { statusLabel } from '../data/profile';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  open?: boolean;
+}
+
+const { project, open = false } = Astro.props;
+const { title, order, kind, summary, stack, status, demo, repo, image } = project.data;
+const num = String(order).padStart(2, '0');
+const status_ = statusLabel[status];
+---
+
+<details name="archivo" open={open} data-kind={kind} class="group border-b border-dashed border-dash">
+  <summary
+    class="flex cursor-pointer items-start gap-3.5 px-5 py-4 transition-colors duration-150 hover:bg-paper/60 lg:grid lg:grid-cols-[72px_minmax(0,1fr)_96px_minmax(0,240px)_160px_40px] lg:items-center lg:gap-6 lg:px-6 lg:py-5"
+  >
+    <span class="pt-1 font-mono text-xs font-semibold text-blueprint lg:pt-0">REF-{num}</span>
+
+    <span class="flex grow flex-col gap-0.5 lg:contents">
+      <span class="text-xl leading-tight font-semibold">{title}</span>
+      <span class="font-mono text-xs text-muted uppercase lg:hidden">{kind} · {stack.join('/')}</span>
+      <span class="hidden text-meta uppercase lg:block">{kind}</span>
+      <span class="hidden truncate text-meta text-muted lg:block">{stack.join(', ')}</span>
+      <span class="hidden items-center gap-1.5 text-meta uppercase lg:flex">
+        <span class="size-2 shrink-0 bg-marker" aria-hidden="true"></span>{status_}
+      </span>
+    </span>
+
+    <span class="font-mono text-lg leading-snug text-blueprint lg:text-right" aria-hidden="true">
+      <span class="group-open:hidden">[+]</span><span class="hidden group-open:inline">[−]</span>
+    </span>
+  </summary>
+
+  <div class="grid gap-3 px-5 pb-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-10 lg:pr-6 lg:pb-8 lg:pl-[120px]">
+    <figure class="relative m-0 border border-blueprint p-1.5">
+      <Image
+        src={image}
+        alt={`Captura de ${title}`}
+        widths={[400, 800, 1200]}
+        sizes="(min-width: 1024px) 560px, calc(100vw - 54px)"
+        loading={open ? 'eager' : 'lazy'}
+        class="block aspect-[16/10] w-full object-cover object-top"
+      />
+      <figcaption class="absolute bottom-1.5 left-1.5 bg-blueprint px-1.5 py-0.5 font-mono text-[11px] text-on-blueprint">
+        FIG. {num}
+      </figcaption>
+    </figure>
+
+    <div class="flex flex-col gap-3">
+      <p class="m-0 text-[15px] leading-relaxed text-body lg:text-base">{summary}</p>
+      <SpecTable
+        items={[
+          { key: 'Tipo', value: kind },
+          { key: 'Stack', value: stack.join(', ') },
+          { key: 'Estado', value: status_, marker: true },
+        ]}
+      />
+      <div class="flex gap-2 pt-1">
+        {demo && <Button href={demo} glyph="↗" class="flex-1 lg:flex-none">Ver sitio</Button>}
+        {repo && <Button href={repo} variant="outline" class="flex-1 lg:flex-none">Código</Button>}
+      </div>
+    </div>
+  </div>
+</details>

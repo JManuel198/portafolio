@@ -1,0 +1,43 @@
+---
+interface Item {
+  key: string;
+  value: string;
+  marker?: boolean;
+}
+
+interface Props {
+  items: readonly Item[];
+  /** compact: dentro de una fila del archivo · card: ficha suelta del autor */
+  variant?: 'compact' | 'card';
+}
+
+const { items, variant = 'compact' } = Astro.props;
+---
+
+{
+  variant === 'compact' ? (
+    <dl class="m-0 border-t border-line font-mono text-xs leading-snug">
+      {items.map((item) => (
+        <div class="flex justify-between gap-4 border-b border-line py-1.5">
+          <dt class="text-muted uppercase">{item.key}</dt>
+          <dd class="m-0 flex items-center gap-1.5 text-right uppercase">
+            {item.marker && <span class="size-2 shrink-0 bg-marker" aria-hidden="true" />}
+            {item.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  ) : (
+    <dl class="m-0 border border-line bg-sheet text-sm leading-normal">
+      {items.map((item) => (
+        <div class="flex gap-3 border-b border-line px-3.5 py-2.5 last:border-b-0">
+          <dt class="w-24 shrink-0 text-label leading-relaxed text-muted">{item.key}</dt>
+          <dd class="m-0 flex items-center gap-1.5">
+            {item.marker && <span class="size-2 shrink-0 bg-marker" aria-hidden="true" />}
+            {item.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}

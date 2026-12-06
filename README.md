@@ -1,59 +1,63 @@
-# Manuel Jauregui — Portafolio Web Personal
+# Manuel Jauregui — Portafolio
 
-Portafolio web personal diseñado para mostrar mis proyectos, habilidades y perfil profesional como desarrollador frontend. El objetivo es que cualquier reclutador, cliente o colega pueda conocer mi trabajo de forma clara y directa.
+Portafolio personal con forma de **archivo de proyectos**: el trabajo aparece primero, se filtra por categoría y cada proyecto se despliega como una ficha técnica. Está diseñado primero para móvil.
 
 **Demo en vivo:** [portafolio-nu-ecru-27.vercel.app](https://portafolio-nu-ecru-27.vercel.app/)
 
----
-
-## Objetivo
-
-Soy Manuel Jauregui, estudiante de Análisis de Sistemas y desarrollador frontend autodidacta. Este sitio centraliza todo lo que sé hacer: desde interfaces limpias en HTML/CSS hasta módulos personalizados en Odoo. Está pensado para mostrar que aprendo haciendo y que cada proyecto tiene un propósito real.
-
----
-
-## Secciones
-
-| Sección | Descripción |
-|---|---|
-| **Sobre mí** | Quién soy, cómo trabajo y hacia dónde voy |
-| **Proyectos** | Trabajos reales con links a demo y código fuente |
-| **Skills** | Tecnologías que manejo |
-| **Contacto** | Formulario funcional para colaboraciones o propuestas |
-
----
-
-## Proyectos destacados
-
-- **Módulo de gestión para taller de reparaciones** — Módulo personalizado en Odoo 18.0 para la gestión integral de un taller. Stack: Python, XML, Odoo.
-- **Portafolio Personal Web** — Este mismo sitio. Stack: HTML, CSS, JavaScript.
-- **Portafolio Web Juan Arocha** — Sitio minimalista para fotógrafo urbano ficticio. Stack: HTML, CSS, JavaScript.
-- **Raiz Coffee** — Landing page para cafetería ficticia con diseño moderno. Stack: HTML, CSS, JavaScript.
-
----
-
 ## Stack
 
-![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![Odoo](https://img.shields.io/badge/Odoo_18.0-714B67?style=flat&logo=odoo&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
-
----
+- [Astro 7](https://astro.build) (sitio estático, sin JavaScript de framework en el cliente)
+- [Tailwind CSS v4](https://tailwindcss.com)
+- IBM Plex Sans y Plex Mono, servidas desde el propio sitio con Fontsource
+- Sistema visual **Plano**: tokens en [`src/styles/global.css`](src/styles/global.css), con tema claro y tema oscuro "Plano azul"
 
 ## Correr localmente
 
+Requiere Node 22.23 o superior (hay un `.nvmrc` con la versión 24).
+
 ```bash
-git clone https://github.com/JManuel198/portafolio.git
-cd portafolio
-# Abrir index.html en el navegador (no requiere servidor)
+nvm use
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # genera dist/
 ```
 
+## Cómo agregar o quitar proyectos
+
+Cada proyecto es un archivo Markdown en [`src/content/projects/`](src/content/projects/):
+
+```md
 ---
+title: Nombre del proyecto
+order: 4                 # posición; define el número REF-04
+kind: Web                # categoría del filtro (Web, Odoo…)
+summary: Una o dos frases sobre qué es y para quién.
+stack: [Astro, Tailwind]
+status: publicado        # publicado | codigo-abierto | en-curso
+demo: https://...        # opcional
+repo: https://github.com/...   # opcional
+image: ../../assets/projects/mi-captura.png
+draft: false             # true lo oculta sin borrarlo
+---
+```
+
+La captura va en [`src/assets/projects/`](src/assets/projects/), idealmente a 1920×1080. Astro la convierte a WebP en varios tamaños.
+
+Los datos personales (presentación, ficha técnica, correo) están en [`src/data/profile.ts`](src/data/profile.ts).
+
+## Estructura
+
+```
+src/
+├── components/   SiteHeader, Archive, ArchiveRow, SpecTable, Button, ProfileContact
+├── content/      proyectos (.md)
+├── data/         perfil y etiquetas
+├── layouts/      Layout (head, SEO, tema)
+├── pages/        index.astro
+└── styles/       global.css (tokens Plano + Tailwind)
+```
 
 ## Contacto
 
 - GitHub: [github.com/JManuel198](https://github.com/JManuel198)
-- Email disponible en el formulario de contacto del sitio
+- Correo: en la sección de contacto del sitio
