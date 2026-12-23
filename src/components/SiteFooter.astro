@@ -1,0 +1,16 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+
+<footer class="mx-auto mt-14 max-w-[1200px] px-4 lg:mt-20 lg:px-12">
+  <div class="flex flex-col gap-2 border-t border-ink py-6 text-sm text-muted lg:flex-row lg:items-start lg:justify-between lg:gap-12">
+    <p class="m-0 max-w-[62ch] leading-relaxed">
+      Las propuestas no son webs oficiales. Las marcas, los logos y las fotos son de sus dueños.{' '}
+      <a href="/uso-de-marcas/" class="inline-flex min-h-11 items-center font-medium text-blueprint underline underline-offset-4 hover:text-blueprint-hover lg:min-h-0">
+        Uso de marcas e imágenes
+      </a>
+    </p>
+    <p class="m-0 shrink-0">© {year} {profile.name}</p>
+  </div>
+</footer>

@@ -1,0 +1,25 @@
+---
+interface Props {
+  owner: string;
+  authorized?: boolean;
+}
+
+const { owner, authorized = false } = Astro.props;
+---
+
+<aside class="border border-line border-l-4 border-l-marker bg-sheet px-4 pt-3 pb-0.5 text-[15px] leading-relaxed text-body" aria-label="Aviso sobre la marca">
+  {
+    authorized ? (
+      <p class="m-0">
+        <strong class="text-ink">Publicado con permiso de {owner}.</strong> Su marca, su logo y sus fotos siguen siendo suyos.
+      </p>
+    ) : (
+      <p class="m-0">
+        <strong class="text-ink">Propuesta no oficial.</strong> La marca y las fotos son de {owner}. Es una demostración: <strong class="text-ink">no envíes pedidos ni citas.</strong>
+      </p>
+    )
+  }
+  <a href="/uso-de-marcas/" class="inline-flex min-h-11 items-center font-medium text-blueprint underline underline-offset-4 hover:text-blueprint-hover">
+    {authorized ? 'Uso de marcas e imágenes' : '¿Es tu marca? Pide cambios o el retiro'}
+  </a>
+</aside>

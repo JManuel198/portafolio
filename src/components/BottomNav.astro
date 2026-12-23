@@ -1,0 +1,21 @@
+---
+/** Menú del teléfono: abajo, a todo el ancho, para cualquier mano */
+const links = [
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#ficha', label: 'Sobre mí' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+
+<nav class="bar-bottom lg:hidden" aria-label="Secciones">
+  {
+    links.map((l) => (
+      <a
+        href={l.href}
+        class="flex min-h-14 flex-1 items-center justify-center border-r border-line font-display text-[15px] font-semibold text-ink no-underline last:border-r-0 last:bg-blueprint last:text-on-blueprint active:text-blueprint last:active:bg-blueprint-hover"
+      >
+        {l.label}
+      </a>
+    ))
+  }
+</nav>

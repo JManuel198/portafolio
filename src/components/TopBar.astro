@@ -1,0 +1,29 @@
+---
+import { profile } from '../data/profile';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  /** En las páginas interiores, el nombre vuelve a la portada */
+  back?: boolean;
+}
+
+const { back = false } = Astro.props;
+const link = 'hidden min-h-11 items-center px-3 text-ink no-underline hover:text-blueprint lg:inline-flex';
+---
+
+<nav class="mx-auto flex min-h-11 max-w-[1200px] items-center justify-between gap-4 px-4 pt-3 text-meta lg:px-12 lg:pt-6" aria-label="Principal">
+  {
+    back ? (
+      <a href="/#proyectos" class="inline-flex min-h-11 items-center font-semibold text-ink no-underline hover:text-blueprint">
+        ← Todos los proyectos
+      </a>
+    ) : (
+      <span class="font-semibold">{profile.initials} / PORTAFOLIO</span>
+    )
+  }
+  <div class="flex items-center">
+    <a href="/#ficha" class={link}>Sobre mí</a>
+    <a href="/#contacto" class={link}>Contacto</a>
+    <ThemeToggle />
+  </div>
+</nav>

@@ -1,6 +1,6 @@
 # Manuel Jauregui — Portafolio
 
-Portafolio personal con forma de **archivo de proyectos**: el trabajo aparece primero, se filtra por categoría y cada proyecto se despliega como una ficha técnica. Está diseñado primero para móvil.
+Portafolio personal. Todos los proyectos se ven de un vistazo en la portada y cada uno tiene su propia página, que se puede compartir. Está diseñado primero para móvil.
 
 **Demo en vivo:** [manueljauregui.vercel.app](https://manueljauregui.vercel.app/)
 
@@ -22,40 +22,28 @@ npm run dev      # http://localhost:4321
 npm run build    # genera dist/
 ```
 
-## Cómo agregar o quitar proyectos
+## Agregar un proyecto
 
-Cada proyecto es un archivo Markdown en [`src/content/projects/`](src/content/projects/):
+Cada proyecto es un archivo en [`src/content/projects/`](src/content/projects/). Copia uno parecido y cambia los datos. El nombre del archivo es su dirección: `coco-gifts.md` sale en `/proyectos/coco-gifts/`. Todos los campos están explicados en [`src/content.config.ts`](src/content.config.ts).
 
-```md
----
-title: Nombre del proyecto
-order: 4                 # posición; define el número REF-04
-kind: Web                # categoría del filtro (Web, Odoo…)
-summary: Una o dos frases sobre qué es y para quién.
-stack: [Astro, Tailwind]
-status: publicado        # publicado | codigo-abierto | en-curso
-demo: https://...        # opcional
-repo: https://github.com/...   # opcional
-image: ../../assets/projects/mi-captura.png
-draft: false             # true lo oculta sin borrarlo
----
-```
+| Captura | Campo | Tamaño |
+|---|---|---|
+| Tarjeta de la portada | `covers` | 780×1248 (teléfono de 390×624). Con dos, la tarjeta ocupa el doble |
+| Pantallas de teléfono | `screens` | 780×1688 (390×844) |
+| Computadora | `desktop` | 16:10, de 1600 px o más |
 
-La captura va en [`src/assets/projects/`](src/assets/projects/), idealmente a 1920×1080. Astro la convierte a WebP en varios tamaños.
+## Marcas de otros
 
-Los datos personales (presentación, ficha técnica, correo) están en [`src/data/profile.ts`](src/data/profile.ts).
+| `status` | Qué pasa |
+|---|---|
+| `propuesta` | Muestra "Propuesta no oficial" con su aviso, y la página pide a los buscadores que no la muestren |
+| `autorizado` | Dice "Publicado con permiso". Úsalo solo con el permiso por escrito guardado |
 
-## Estructura
+- **Si un negocio pide el retiro:** pon `draft: true` y publica. Se van la tarjeta y la página. Las capturas siguen en este repositorio, que es público: bórralas también de `src/assets/projects/`, y quita la web de muestra.
+- **El texto de la política** está en [`src/pages/uso-de-marcas.astro`](src/pages/uso-de-marcas.astro). El plazo de respuesta y la fecha, en `policy`, dentro de [`src/data/profile.ts`](src/data/profile.ts).
+- **Al tomar capturas,** evita personajes o marcas de terceros.
 
-```
-src/
-├── components/   SiteHeader, Archive, ArchiveRow, SpecTable, Button, ProfileContact
-├── content/      proyectos (.md)
-├── data/         perfil y etiquetas
-├── layouts/      Layout (head, SEO, tema)
-├── pages/        index.astro
-└── styles/       global.css (tokens Plano + Tailwind)
-```
+Los datos personales también están en `src/data/profile.ts`.
 
 ## Contacto
 
