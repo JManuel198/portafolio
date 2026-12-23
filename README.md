@@ -1,6 +1,6 @@
 # Manuel Jauregui — Portafolio
 
-Portafolio para enseñar a clientes nuevos. La portada dice qué ofrezco y enseña los proyectos encendidos sobre fondo oscuro; cada uno tiene su propia página, que se puede compartir. Está diseñado primero para móvil.
+Portafolio para enseñar a clientes nuevos. La portada dice qué ofrezco y enseña todos los proyectos sobre fondo oscuro; cada uno tiene su propia página, que se puede compartir. Está diseñado primero para móvil.
 
 **Demo en vivo:** [manueljauregui.vercel.app](https://manueljauregui.vercel.app/)
 
@@ -9,7 +9,8 @@ Portafolio para enseñar a clientes nuevos. La portada dice qué ofrezco y ense�
 - [Astro 7](https://astro.build) (sitio estático, sin JavaScript de framework en el cliente)
 - [Tailwind CSS v4](https://tailwindcss.com)
 - Schibsted Grotesk, servida desde el propio sitio con Fontsource
-- Sistema visual **Escaparate**: fondo casi negro y neutro, un solo color de acción (lila) y la luz de cada marca detrás de sus pantallas. Tokens en [`src/styles/global.css`](src/styles/global.css)
+- Fondo casi negro y neutro, un solo color de acción (lila) y nada que compita con las capturas. Tokens en [`src/styles/global.css`](src/styles/global.css)
+- El menú va abajo en teléfono y arriba en tableta, computadora o teléfono en horizontal (variante `bar-off`)
 
 ## Textos y contacto
 
@@ -30,11 +31,9 @@ npm run build    # genera dist/
 
 Cada proyecto es un archivo en [`src/content/projects/`](src/content/projects/). Copia uno parecido y cambia los datos. El nombre del archivo es su dirección: `coco-gifts.md` sale en `/proyectos/coco-gifts/`. Todos los campos están explicados en [`src/content.config.ts`](src/content.config.ts).
 
-`pitch` es la frase de la tarjeta, `color` la luz de su marca y `stage` su lugar entre las cinco pantallas de arriba (3 es el centro).
-
 | Captura | Campo | Tamaño |
 |---|---|---|
-| Tarjeta de la portada | `covers` | Dos pantallas de teléfono. La primera sale también arriba del todo |
+| Tarjeta de la portada | `cover` | Pantalla de teléfono. Se ve la parte de arriba |
 | Pantallas de teléfono | `screens` | 780×1688 (390×844) |
 | Computadora | `desktop` | 16:10, de 1600 px o más |
 

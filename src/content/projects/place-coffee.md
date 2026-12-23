@@ -9,6 +9,7 @@ status: publicado
 sites:
   - { label: Ver la web, url: https://place-coffee.vercel.app/ }
 repo: https://github.com/JManuel198/PlaceCoffee
+cover: ../../assets/projects/place-coffee.png
 desktop:
   - { image: ../../assets/projects/place-coffee.png, alt: "Portada de Place Coffee" }
 draft: true

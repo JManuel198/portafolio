@@ -5,17 +5,16 @@ export const profile = {
   /** Solo números, con el código del país: 58412… Si está vacío, los botones abren el correo. */
   whatsapp: '',
   github: 'https://github.com/JManuel198',
-  headline: 'Webs para negocios que venden por WhatsApp',
-  intro: 'Tu cliente elige desde el teléfono y a ti te llega el mensaje ya escrito.',
-  about:
-    'Soy Manuel Jauregui. Diseño y programo webs para negocios, y módulos a medida para Odoo. Estudio análisis de sistemas y trabajo en cada proyecto de principio a fin.',
+  headline: 'Hago webs para negocios',
+  intro: 'Pensadas para el teléfono, con pedidos y citas que llegan escritos por WhatsApp.',
+  about: 'Diseño y programo webs, y también módulos a medida para Odoo. Estudio análisis de sistemas.',
 } as const;
 
 /** Pasos de "Cómo trabajo". Pon solo lo que de verdad haces. */
 export const steps = [
-  { title: 'Conozco tu negocio', text: 'Reviso tu Instagram, tus fotos y tus colores para que la web se parezca a ti.' },
-  { title: 'La pruebas en tu teléfono', text: 'Te paso un enlace con la propuesta funcionando, no un dibujo.' },
-  { title: 'La ajustamos y se publica', text: 'Me dices qué cambiar. Sale en línea cuando la apruebas.' },
+  { title: 'Conozco tu negocio', text: 'Miro tu Instagram, tus fotos y tus colores.' },
+  { title: 'Pruebas la propuesta', text: 'Te paso un enlace para abrirla en tu teléfono.' },
+  { title: 'La ajustamos', text: 'Se publica cuando la apruebas.' },
 ] as const;
 
 /** Compromisos de la página "Uso de marcas e imágenes". Pon solo lo que puedas cumplir. */
@@ -41,4 +40,4 @@ const hello = 'Hola, Manuel. Quiero una web para mi negocio.\n\nMi negocio: \nIn
 /** Botón principal: WhatsApp si hay número; si no, correo */
 export const contact = profile.whatsapp
   ? { href: `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(hello)}`, label: 'Escríbeme por WhatsApp', short: 'WhatsApp' }
-  : { href: mail('Quiero una web para mi negocio', hello), label: 'Cuéntame de tu negocio', short: 'Escríbeme' };
+  : { href: mail('Quiero una web para mi negocio', hello), label: 'Escribirme un correo', short: 'Escríbeme' };

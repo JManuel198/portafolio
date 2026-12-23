@@ -3,12 +3,12 @@ import Button from './Button.astro';
 import { contact, profile } from '../data/profile';
 ---
 
-<section id="contacto" class="wrap scroll-mt-6 pt-18 text-center lg:pt-36" aria-labelledby="contacto-titulo">
-  <h2 id="contacto-titulo" class="title-xl">¿Cómo se vería la tuya?</h2>
-  <p class="mx-auto mt-4 mb-0 max-w-[44ch] text-lg leading-relaxed text-balance text-body">Cuéntame qué vendes y pásame tu Instagram. Con eso empiezo.</p>
-  <div class="mx-auto mt-7 grid max-w-[420px] gap-2.5">
-    <Button href={contact.href} class="min-h-14">{contact.label}</Button>
-    <button type="button" data-copy={profile.email} class="min-h-13 cursor-pointer rounded-xl px-3 text-[16px] font-medium text-body ring-1 ring-line ring-inset hover:text-ink hover:ring-[#5a5768]">
+<section id="contacto" class="wrap scroll-mt-4 pt-14 bar-off:pt-20" aria-labelledby="contacto-titulo">
+  <h2 id="contacto-titulo" class="title-lg">¿Hablamos de tu web?</h2>
+  <p class="mt-2 mb-0 max-w-[46ch] text-base leading-relaxed text-pretty text-body">Cuéntame qué vendes y pásame tu Instagram.</p>
+  <div class="mt-5 grid gap-2.5 sm:max-w-[560px] sm:grid-cols-2">
+    <Button href={contact.href}>{contact.label}</Button>
+    <button type="button" data-copy={profile.email} class="min-h-13 cursor-pointer rounded-xl px-2 text-[15px] font-medium text-body ring-1 ring-edge ring-inset hover:text-ink hover:ring-ink active:bg-sheet">
       <span data-copy-label>{profile.email}</span>
     </button>
   </div>

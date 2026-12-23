@@ -11,14 +11,14 @@ const external = /^https?:\/\//.test(href);
 
 const variants = {
   primary: 'bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-hover',
-  outline: 'text-ink ring-1 ring-inset ring-[#5a5768] hover:ring-ink active:bg-sheet',
+  outline: 'text-ink ring-1 ring-inset ring-edge hover:ring-ink active:bg-sheet',
 };
 ---
 
 <a
   href={href}
   class:list={[
-    'inline-flex min-h-13 items-center justify-center gap-2 rounded-xl px-6 text-center text-[17px] leading-tight font-semibold no-underline transition-colors duration-150',
+    'inline-flex min-h-13 items-center justify-center rounded-xl px-5 text-center text-base leading-tight font-semibold no-underline transition-colors duration-150',
     variants[variant],
     className,
   ]}

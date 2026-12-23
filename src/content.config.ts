@@ -14,16 +14,10 @@ const projects = defineCollection({
       title: z.string(),
       /** Posición en la portada */
       order: z.number().int().positive(),
-      /** Web va a la rejilla de proyectos; Odoo tiene su propia sección */
+      /** Web, Odoo… */
       kind: z.string(),
       /** De qué es el negocio, en pocas palabras */
       sector: z.string(),
-      /** Lo que gana el cliente del negocio, en una frase. Sale en la portada */
-      pitch: z.string().optional(),
-      /** Color de la marca: la luz que da su pantalla */
-      color: z.string().regex(/^#[0-9a-f]{6}$/i).default('#8d86a3'),
-      /** Lugar entre las cinco pantallas de la portada, de izquierda a derecha. 3 es la del centro */
-      stage: z.number().int().default(9),
       summary: z.string(),
       /** Lo que se puede probar, una frase por punto */
       points: z.array(z.string()).default([]),
@@ -38,8 +32,8 @@ const projects = defineCollection({
       /** Webs que se pueden abrir. Un proyecto puede tener varias */
       sites: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
       repo: z.url().optional(),
-      /** Dos pantallas para la tarjeta. La primera sale también arriba del todo */
-      covers: z.array(image()).max(2).default([]),
+      /** Captura de la tarjeta. Se ve la parte de arriba, en vertical */
+      cover: image(),
       /** Pantallas de teléfono (780×1688) */
       screens: z.array(z.object({ image: image(), alt: z.string() })).default([]),
       /** Capturas de computadora */

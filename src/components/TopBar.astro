@@ -1,19 +1,14 @@
 ---
 import { contact, profile } from '../data/profile';
 
-interface Props {
-  /** En las páginas interiores, vuelve a la portada */
-  back?: boolean;
-}
-const { back = false } = Astro.props;
-const link = 'hidden min-h-11 items-center px-4 text-[15px] font-medium text-body no-underline hover:text-ink lg:inline-flex';
+const link = 'hidden min-h-11 items-center px-3 text-[15px] font-medium text-body no-underline hover:text-ink bar-off:inline-flex';
 ---
 
-<nav class="wrap flex min-h-14 items-center justify-between gap-4 lg:min-h-20" aria-label="Principal">
-  <a href="/" class="inline-flex min-h-11 items-center text-[17px] font-bold tracking-[-0.02em] text-ink no-underline hover:text-accent">{profile.name}</a>
+<nav class="wrap flex min-h-14 items-center justify-between gap-4 bar-off:min-h-16" aria-label="Principal">
+  <a href="/" class="inline-flex min-h-11 items-center text-base font-semibold text-ink no-underline hover:text-accent">{profile.name}</a>
   <div class="flex items-center">
-    <a href="/#proyectos" class:list={[link, back && 'max-lg:inline-flex max-lg:px-0']}>Proyectos</a>
+    <a href="/#proyectos" class={link}>Proyectos</a>
     <a href="/#como" class={link}>Cómo trabajo</a>
-    <a href={contact.href} class="ml-3 hidden min-h-11 items-center rounded-xl px-5 text-[15px] font-semibold text-ink no-underline ring-1 ring-[#5a5768] ring-inset hover:ring-ink lg:inline-flex">{contact.short}</a>
+    <a href={contact.href} class={`${link} text-accent hover:text-accent-hover`}>{contact.short}</a>
   </div>
 </nav>

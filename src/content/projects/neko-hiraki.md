@@ -3,9 +3,6 @@ title: Neko + Hiraki Studio
 order: 2
 kind: Web
 sector: Tatuajes y ropa alternativa
-pitch: Citas para un tatuador y pedidos para la tienda donde tatúa. Dos webs que se enlazan.
-color: "#aeb4c4"
-stage: 2
 summary: Neko es tatuador en Valencia, Venezuela; Hiraki Studio es la tienda de ropa donde tatúa. Son dos webs independientes que se enlazan entre sí, con tres diseños para elegir en cada una.
 points:
   - Las obras de Neko se filtran por estilo y zona del cuerpo.
@@ -18,7 +15,7 @@ owner: Neko y Hiraki Studio
 sites:
   - { label: Ver Neko, url: https://propuesta-neko.vercel.app }
   - { label: Ver Hiraki, url: https://propuesta-hiraki.vercel.app }
-covers: [../../assets/projects/neko-portada.webp, ../../assets/projects/hiraki-portada.webp]
+cover: ../../assets/projects/neko-portada.webp
 screens:
   - { image: ../../assets/projects/neko-obras.webp, alt: "Web de Neko: obras con filtros por estilo y zona" }
   - { image: ../../assets/projects/hiraki-diseno.webp, alt: "Web de Hiraki: vista previa del diseño del cliente sobre una camisa" }

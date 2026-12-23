@@ -9,6 +9,7 @@ status: publicado
 sites:
   - { label: Ver la web, url: https://raiz-coffee.vercel.app/ }
 repo: https://github.com/JManuel198/Raiz-Coffee
+cover: ../../assets/projects/raiz-coffee.png
 desktop:
   - { image: ../../assets/projects/raiz-coffee.png, alt: "Portada de Raiz Coffee" }
 draft: true

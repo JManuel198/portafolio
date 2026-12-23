@@ -3,9 +3,6 @@ title: Coco Gifts
 order: 1
 kind: Web
 sector: Floristería y globos
-pitch: El cliente arma su regalo en cinco pasos y el pedido llega escrito.
-color: "#e0457f"
-stage: 4
 summary: Web para una floristería de Acarigua, Venezuela. El cliente arma su regalo paso a paso y el pedido sale escrito para WhatsApp.
 points:
   - La portada cambia el ramo y la cinta según lo que se celebra.
@@ -17,7 +14,7 @@ status: propuesta
 owner: Coco Gifts
 sites:
   - { label: Ver la web, url: https://floristeria-demo.vercel.app }
-covers: [../../assets/projects/coco-graduacion.webp, ../../assets/projects/coco-estilo.webp]
+cover: ../../assets/projects/coco-graduacion.webp
 screens:
   - { image: ../../assets/projects/coco-graduacion.webp, alt: "Portada con el ramo de graduación" }
   - { image: ../../assets/projects/coco-estilo.webp, alt: "Arma tu regalo: colores y presupuesto" }
