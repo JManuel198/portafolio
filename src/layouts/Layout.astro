@@ -7,9 +7,13 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  /** Destino del enlace "Saltar al contenido" */
+  skip: string;
+  /** Pide a los buscadores que no muestren la página */
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, skip, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -17,9 +21,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <html lang="es" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -30,7 +35,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Las páginas se funden al cambiar. Va aquí y no en el CSS externo, que a veces llega tarde -->
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
 
     <!-- Aplica el tema guardado antes de pintar, para evitar el parpadeo -->
     <script is:inline>
@@ -44,10 +59,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a
-      href="#archivo"
+      href={skip}
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-blueprint focus:px-4 focus:py-3 focus:text-on-blueprint"
     >
-      Saltar al archivo
+      Saltar al contenido
     </a>
     <slot />
   </body>

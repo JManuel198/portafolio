@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { statusLabel } from '../data/profile';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  eager?: boolean;
+}
+
+const { project, eager = false } = Astro.props;
+const { title, kind, sector, status, covers, desktop, wide } = project.data;
+const images = covers.length ? covers : [desktop[0].image];
+const double = wide || images.length > 1;
+---
+
+<li data-kind={kind} class:list={['min-w-0', '@container', double && 'col-span-2']}>
+  <a
+    href={`/proyectos/${project.id}/`}
+    class="group flex h-full flex-col border border-line bg-sheet text-ink no-underline transition-colors duration-150 hover:border-blueprint active:border-blueprint"
+  >
+    {/* La tarjeta doble mide lo mismo de alto que las demás: se descuentan el hueco y los bordes */}
+    <span class:list={['grid overflow-hidden border-b border-line bg-paper', images.length > 1 && 'grid-cols-2', double ? 'h-[calc((100cqw-var(--hueco)-4px)*0.8)]' : 'h-[calc((100cqw-2px)*1.6)]']}>
+      {
+        images.map((src) => (
+          <Image
+            src={src}
+            alt=""
+            widths={double && images.length === 1 ? [400, 800, 1100] : [200, 400, 600, 780]}
+            sizes={
+              double && images.length === 1
+                ? '(min-width: 1024px) 540px, (min-width: 768px) 50vw, calc(100vw - 34px)'
+                : '(min-width: 1024px) 260px, (min-width: 768px) 25vw, calc(50vw - 24px)'
+            }
+            loading={eager ? 'eager' : 'lazy'}
+            fetchpriority={eager ? 'high' : 'auto'}
+            class:list={['block h-full min-h-0 w-full min-w-0 object-cover', images.length > 1 ? 'object-bottom' : 'object-top-left']}
+          />
+        ))
+      }
+    </span>
+    <span class="flex grow flex-col gap-1 p-3 lg:p-4">
+      <span class="flex items-start justify-between gap-2">
+        <span class="font-display text-[18px] leading-tight font-semibold tracking-[-0.01em] group-hover:text-blueprint lg:text-[21px]">{title}</span>
+        <span class="font-mono text-blueprint" aria-hidden="true">→</span>
+      </span>
+      <span class="text-sm leading-snug text-body">{sector}</span>
+      <span class="mt-auto pt-1.5 text-meta text-muted">{statusLabel[status]}</span>
+    </span>
+  </a>
+</li>

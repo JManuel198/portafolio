@@ -1,28 +1,26 @@
 ---
-import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import Archive from '../components/Archive.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
 import ProfileContact from '../components/ProfileContact.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BottomNav from '../components/BottomNav.astro';
 import { profile } from '../data/profile';
+import { getProjects } from '../lib';
 
-const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const kindCount = new Set(projects.map((p) => p.data.kind)).size;
-const year = new Date().getFullYear();
+const projects = await getProjects();
 ---
 
 <Layout
   title={`${profile.name} — Portafolio`}
-  description="Archivo de proyectos de Manuel Jauregui: interfaces web y módulos personalizados para Odoo 19."
+  description="Proyectos de Manuel Jauregui: webs para negocios y módulos personalizados para Odoo."
+  skip="#proyectos"
 >
-  <SiteHeader projectCount={projects.length} kindCount={kindCount} />
+  <SiteHeader />
   <main>
-    <Archive projects={projects} />
+    <ProjectGrid projects={projects} />
     <ProfileContact />
   </main>
-  <footer class="mx-auto mt-16 max-w-[1200px] px-5 lg:px-12">
-    <p class="m-0 border-t border-ink py-6 text-center text-meta text-muted">© {year} {profile.name}</p>
-  </footer>
+  <SiteFooter />
+  <BottomNav />
 </Layout>

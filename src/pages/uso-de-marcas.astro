@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TopBar from '../components/TopBar.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Button from '../components/Button.astro';
+import { mail, policy, profile, statusLabel } from '../data/profile';
+import { getProjects } from '../lib';
+
+const brands = (await getProjects()).filter((p) => ['propuesta', 'autorizado'].includes(p.data.status));
+const h2 = 'm-0 font-display text-2xl leading-tight font-semibold tracking-[-0.02em] lg:text-[28px]';
+const p = 'mt-3 mb-0 text-base leading-relaxed text-pretty text-body lg:text-[17px]';
+---
+
+<Layout
+  title={`Uso de marcas e imágenes — ${profile.name}`}
+  description="Qué son las propuestas de este portafolio, de quién son las marcas y las fotos, y cómo pedir que se retiren."
+  skip="#aviso"
+>
+  <TopBar back />
+  <main id="aviso" class="mx-auto max-w-[1200px] px-4 pt-6 lg:px-12 lg:pt-12">
+    <h1 class="m-0 font-display text-[36px] leading-[1.02] font-semibold tracking-[-0.03em] lg:text-[56px]">Uso de marcas e imágenes</h1>
+
+    <section class="mt-6 border border-line border-l-4 border-l-marker bg-sheet p-5 lg:mt-8 lg:p-8" aria-labelledby="retirar">
+      <h2 id="retirar" class={h2}>¿Es tu marca?</h2>
+      <p class={`${p} max-w-[62ch]`}>
+        Escríbeme y retiro el proyecto, cambio lo que me digas o dejo por escrito que tengo tu permiso. No tienes que dar explicaciones. Lo atiendo en un máximo de {policy.removal}.
+      </p>
+      <ul class="mt-4 mb-0 flex list-none flex-col p-0">
+        {
+          brands.map(({ data }) => (
+            <li class="flex flex-col gap-2 border-t border-line py-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+              <span>
+                <span class="block font-display text-lg font-semibold">{data.title}</span>
+                <span class="text-sm text-muted">{statusLabel[data.status]}</span>
+              </span>
+              <span class="grid grid-cols-2 gap-2 lg:flex">
+                <Button
+                  href={mail(`Retirar ${data.title} del portafolio`, `Hola, Manuel. Soy responsable de esta marca y quiero que retires el proyecto "${data.title}" de tu portafolio.\n\nMi nombre y mi cargo: `)}
+                  class="px-3"
+                >
+                  Pedir retiro
+                </Button>
+                <Button
+                  href={mail(`${data.title} en tu portafolio`, `Hola, Manuel. Soy responsable de esta marca. Sobre el proyecto "${data.title}" de tu portafolio:\n\n`)}
+                  variant="outline"
+                  class="px-3"
+                >
+                  Otro asunto
+                </Button>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-2 mb-0 text-sm leading-relaxed text-muted">
+        Si el correo no se abre, escribe a <span class="inline-block font-medium text-ink">{profile.email}</span>.
+      </p>
+    </section>
+
+    <div class="mt-10 grid gap-9 lg:mt-14 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-12">
+      <section>
+        <h2 class={h2}>Qué son estas propuestas</h2>
+        <p class={p}>
+          Las marcadas como «{statusLabel.propuesta}» son diseños que hice por iniciativa propia para mostrar cómo podría ser la web de un negocio. No son sus webs oficiales. Que aparezcan aquí no significa que el negocio las haya encargado, aprobado o recomendado.
+        </p>
+      </section>
+      <section>
+        <h2 class={h2}>De quién es cada cosa</h2>
+        <p class={p}>
+          Los nombres, logos, fotos, productos y obras son de sus dueños, igual que los personajes o marcas de terceros que aparezcan en ellos. No reclamo ningún derecho sobre ese material. Lo mío es el diseño de la interfaz y el código.
+        </p>
+      </section>
+      <section>
+        <h2 class={h2}>Cómo uso ese material</h2>
+        <p class={p}>
+          Solo para enseñar mi trabajo de diseño y programación. No lo vendo, no lo cedo a otros y no me presento como el negocio. Las páginas de cada propuesta en este portafolio piden a los buscadores que no las muestren, para no confundir a los clientes del negocio.
+        </p>
+      </section>
+      <section>
+        <h2 class={h2}>Las webs de muestra</h2>
+        <p class={p}>
+          Son demostraciones. Los precios, horarios y productos pueden no estar al día. No envíes pedidos, pagos ni citas desde ellas: para comprar, usa los canales oficiales del negocio.
+        </p>
+      </section>
+      <section class="lg:col-span-2">
+        <h2 class={h2}>Permisos</h2>
+        <p class={`${p} max-w-[70ch]`}>
+          Este aviso no sustituye el permiso del dueño, que siempre tiene la última palabra. Cuando un negocio me autoriza por escrito, su proyecto pasa a decir «{statusLabel.autorizado}». Si pide el retiro, quito su página, sus capturas y la web de muestra.
+        </p>
+        <p class="mt-6 mb-0 text-sm text-muted">Actualizado el {policy.updated}.</p>
+      </section>
+    </div>
+  </main>
+  <SiteFooter />
+</Layout>

@@ -16,8 +16,20 @@ export const profile = {
   ],
 } as const;
 
+/** Compromisos de la página "Uso de marcas e imágenes". Pon solo lo que puedas cumplir. */
+export const policy = {
+  removal: '72 horas',
+  updated: '23 de diciembre de 2026',
+} as const;
+
 export const statusLabel = {
+  propuesta: 'Propuesta no oficial',
+  autorizado: 'Publicado con permiso',
   publicado: 'Publicado',
   'codigo-abierto': 'Código abierto',
   'en-curso': 'En curso',
 } as const;
+
+/** Enlace de correo con el asunto y el texto ya escritos */
+export const mail = (subject: string, body = '') =>
+  `mailto:${profile.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;

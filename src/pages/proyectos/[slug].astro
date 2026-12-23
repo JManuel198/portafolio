@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import TopBar from '../../components/TopBar.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Button from '../../components/Button.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import BrandNotice from '../../components/BrandNotice.astro';
+import { profile, statusLabel } from '../../data/profile';
+import { getProjects } from '../../lib';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prev: projects[(i - 1 + projects.length) % projects.length],
+      next: projects[(i + 1) % projects.length],
+    },
+  }));
+}
+
+const { project, prev, next } = Astro.props;
+const { title, sector, summary, points, stack, status, owner, sites, repo, screens, desktop } = project.data;
+const noticed = (status === 'propuesta' || status === 'autorizado') && owner;
+const actions = [
+  ...sites.map((s) => ({ ...s, glyph: '↗' as const })),
+  ...(repo ? [{ label: 'Ver código', url: repo, glyph: '↗' as const }] : []),
+];
+---
+
+<Layout
+  title={`${title} — ${profile.name}`}
+  description={summary}
+  noindex={status === 'propuesta'}
+  skip="#proyecto"
+>
+  <TopBar back />
+
+  <main id="proyecto" class="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-6 px-4 pt-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-x-12 lg:gap-y-8 lg:px-12 lg:pt-10">
+    <div class="flex flex-col gap-4 lg:sticky lg:top-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+      <div>
+        <p class="m-0 text-label text-blueprint">{sector}</p>
+        <h1 class="mt-2 mb-0 font-display text-[36px] leading-[1.02] font-semibold tracking-[-0.03em] text-balance lg:text-[48px]">{title}</h1>
+        <p class="mt-3 mb-0 text-base leading-relaxed text-pretty text-body lg:text-[17px]">{summary}</p>
+      </div>
+      <div class="hidden flex-col gap-2.5 lg:flex">
+        {actions.map((a, i) => <Button href={a.url} glyph={a.glyph} variant={i === 0 || sites.length > 1 ? 'primary' : 'outline'} class="justify-between">{a.label}</Button>)}
+      </div>
+      {noticed && <BrandNotice owner={owner} authorized={status === 'autorizado'} />}
+    </div>
+
+    <div class="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1 lg:gap-6">
+      {
+        screens.length > 0 && (
+          <div
+            class="strip -mx-4 lg:order-2 lg:mx-0"
+            role="region"
+            aria-label={`Pantallas de ${title} en teléfono`}
+            tabindex="0"
+          >
+            {screens.map((s, i) => (
+              <Image
+                src={s.image}
+                alt={s.alt}
+                widths={[260, 400, 520, 780]}
+                sizes="(min-width: 1024px) 216px, 62vw"
+                loading={i < 2 ? 'eager' : 'lazy'}
+                class="block h-auto w-full border border-line"
+              />
+            ))}
+          </div>
+        )
+      }
+      {
+        desktop.map((d, i) => (
+          <Image
+            src={d.image}
+            alt={d.alt}
+            widths={[400, 800, 1200, 1600]}
+            sizes="(min-width: 1024px) 680px, calc(100vw - 32px)"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            class:list={['block h-auto w-full border border-line', i === 0 && 'lg:order-1', i > 0 && 'lg:order-3']}
+          />
+        ))
+      }
+    </div>
+
+    <div class="flex flex-col gap-6 lg:col-start-1 lg:row-start-2">
+      {
+        points.length > 0 && (
+          <section aria-labelledby="probar">
+            <h2 id="probar" class="m-0 font-display text-2xl font-semibold tracking-[-0.02em]">Qué hace</h2>
+            <ul class="mt-3 mb-0 flex list-none flex-col gap-0 p-0">
+              {points.map((p) => (
+                <li class="border-t border-line py-3 text-base leading-relaxed text-pretty text-body">{p}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      <SpecTable items={[{ key: 'Hecho con', value: stack.join(', ') }, { key: 'Estado', value: statusLabel[status], marker: true }]} />
+    </div>
+  </main>
+
+  <nav class="mx-auto mt-10 grid max-w-[1200px] grid-cols-2 gap-3 px-4 lg:mt-16 lg:gap-6 lg:px-12" aria-label="Otros proyectos">
+    {
+      [
+        { p: prev, label: '← Anterior', end: false },
+        { p: next, label: 'Siguiente →', end: true },
+      ].map(({ p, label, end }) => (
+        <a
+          href={`/proyectos/${p.id}/`}
+          class:list={['group flex min-h-24 flex-col justify-between gap-2 border border-line bg-sheet p-4 text-ink no-underline transition-colors duration-150 hover:border-blueprint active:border-blueprint', end && 'items-end text-right']}
+        >
+          <span class="text-meta text-blueprint">{label}</span>
+          <span class="font-display text-lg leading-tight font-semibold group-hover:text-blueprint lg:text-2xl">{p.data.title}</span>
+        </a>
+      ))
+    }
+  </nav>
+
+  <SiteFooter />
+
+  {/* En teléfono, abrir la web queda siempre a mano */}
+  {
+    actions.length > 0 && (
+      <div class="bar-bottom lg:hidden">
+        {actions.map((a, i) => (
+          <a
+            href={a.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class:list={['flex min-h-14 flex-1 items-center justify-center gap-2 px-2 text-center font-display text-base font-semibold no-underline', i === 0 || sites.length > 1 ? 'border-r border-paper/40 bg-blueprint text-on-blueprint last:border-r-0 active:bg-blueprint-hover' : 'text-blueprint']}
+          >
+            {a.label} <span class="font-mono" aria-hidden="true">{a.glyph}</span>
+          </a>
+        ))}
+      </div>
+    )
+  }
+</Layout>
