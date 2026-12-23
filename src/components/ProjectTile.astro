@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Phone from './Phone.astro';
+import { statusLabel } from '../data/profile';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** Ocupa media fila en la computadora; las demás, un tercio */
+  big?: boolean;
+}
+const { project, big = false } = Astro.props;
+const { title, sector, pitch, status, covers, color } = project.data;
+---
+
+<li class:list={['tile', big && 'big']} style={`--c:${color}`}>
+  <a href={`/proyectos/${project.id}/`} data-project={project.id}>
+    <span class="text">
+      <span class="name">{title}</span>
+      <span class="pitch">{pitch ?? sector}</span>
+      <span class="status">{statusLabel[status]}</span>
+    </span>
+    <span class="stage">
+      {covers.map((c) => <Phone image={c} sizes="(min-width: 1024px) 230px, (min-width: 640px) 22vw, 36vw" />)}
+    </span>
+  </a>
+</li>
+
+<style>
+  .tile { min-width: 0; }
+  a {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36vw;
+    gap: 12px;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+    color: var(--color-ink);
+    text-decoration: none;
+    /* Fondo neutro: el color de la marca llega solo como luz de las pantallas */
+    background: radial-gradient(70% 90% at 82% 75%, color-mix(in oklab, var(--c) 62%, transparent), transparent), #15151a;
+  }
+  .text { display: flex; flex-direction: column; gap: 8px; padding: 22px 0 22px 20px; }
+  .name { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 2.1rem); line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
+  .pitch { max-width: 34ch; font-size: 1.0313rem; line-height: 1.4; text-wrap: pretty; color: #eceaf2; }
+  .status { margin-top: auto; font-size: 0.875rem; color: #d6d3df; }
+  /* En teléfono, una pantalla al lado del texto: así caben tres proyectos por vista */
+  .stage { height: 226px; padding: 22px 18px 0 0; }
+  .stage :global(.phone) { container-type: inline-size; aspect-ratio: 390 / 844; transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .stage :global(.phone:nth-child(2)) { display: none; }
+  @media (hover: hover) {
+    a:hover .stage :global(.phone) { translate: 0 -12px; }
+  }
+  a:active { filter: brightness(1.12); }
+  @media (width >= 40rem) {
+    a { display: flex; flex-direction: column; gap: 0; background: radial-gradient(85% 62% at 50% 100%, color-mix(in oklab, var(--c) 72%, transparent), transparent), #15151a; }
+    .text { padding: 26px 26px 0; }
+    .status { margin-top: 0; }
+    .stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 18px; width: 100%; max-width: 480px; height: 300px; margin: auto auto 0; padding: 28px 26px 0; }
+    .stage :global(.phone:nth-child(2)) { display: block; margin-top: 34px; }
+  }
+  @media (width >= 64rem) {
+    .text { padding: 32px 32px 0; }
+    .stage { height: 360px; padding: 32px 32px 0; }
+    .big .stage { height: 430px; max-width: 560px; gap: 28px; }
+  }
+</style>

@@ -1,16 +1,18 @@
 ---
 import { profile } from '../data/profile';
 const year = new Date().getFullYear();
+const link = 'inline-flex min-h-11 items-center font-medium text-ink underline decoration-[#5a5768] underline-offset-4 hover:decoration-accent';
 ---
 
-<footer class="mx-auto mt-14 max-w-[1200px] px-4 lg:mt-20 lg:px-12">
-  <div class="flex flex-col gap-2 border-t border-ink py-6 text-sm text-muted lg:flex-row lg:items-start lg:justify-between lg:gap-12">
-    <p class="m-0 max-w-[62ch] leading-relaxed">
-      Las propuestas no son webs oficiales. Las marcas, los logos y las fotos son de sus dueños.{' '}
-      <a href="/uso-de-marcas/" class="inline-flex min-h-11 items-center font-medium text-blueprint underline underline-offset-4 hover:text-blueprint-hover lg:min-h-0">
-        Uso de marcas e imágenes
-      </a>
+<footer class="wrap mt-20 lg:mt-32">
+  <div class="flex flex-col gap-3 border-t border-line pt-6 pb-8 text-[15px] text-muted lg:flex-row lg:items-start lg:justify-between lg:gap-12">
+    <p class="m-0 max-w-[60ch] leading-relaxed">
+      Las propuestas no son webs oficiales ni encargos. Las marcas, los logos y las fotos son de sus dueños.
     </p>
-    <p class="m-0 shrink-0">© {year} {profile.name}</p>
+    <p class="m-0 flex shrink-0 flex-wrap items-center gap-x-6 lg:-mt-2.5">
+      <a href="/uso-de-marcas/" class={link}>Uso de marcas</a>
+      <a href={profile.github} target="_blank" rel="noopener noreferrer" class={link}>GitHub</a>
+      <span>© {year} {profile.name}</span>
+    </p>
   </div>
 </footer>

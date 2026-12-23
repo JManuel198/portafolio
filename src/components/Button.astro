@@ -3,25 +3,22 @@ import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'a'> {
   href: string;
-  variant?: 'primary' | 'dark' | 'outline';
-  /** Glifo final en mono: → acción interna, ↗ enlace externo */
-  glyph?: '→' | '↗' | '↓';
+  variant?: 'primary' | 'outline';
 }
 
-const { href, variant = 'primary', glyph, class: className, ...rest } = Astro.props;
+const { href, variant = 'primary', class: className, ...rest } = Astro.props;
 const external = /^https?:\/\//.test(href);
 
 const variants = {
-  primary: 'bg-blueprint text-on-blueprint hover:bg-blueprint-hover',
-  dark: 'bg-ink text-sheet hover:bg-blueprint',
-  outline: 'bg-sheet text-blueprint ring-1 ring-inset ring-blueprint hover:text-blueprint-hover hover:ring-blueprint-hover',
+  primary: 'bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-hover',
+  outline: 'text-ink ring-1 ring-inset ring-[#5a5768] hover:ring-ink active:bg-sheet',
 };
 ---
 
 <a
   href={href}
   class:list={[
-    'inline-flex min-h-[46px] items-center justify-center gap-2 px-5 font-display text-[15px] leading-tight font-semibold no-underline transition-colors duration-150',
+    'inline-flex min-h-13 items-center justify-center gap-2 rounded-xl px-6 text-center text-[17px] leading-tight font-semibold no-underline transition-colors duration-150',
     variants[variant],
     className,
   ]}
@@ -29,5 +26,4 @@ const variants = {
   {...rest}
 >
   <slot />
-  {glyph && <span class="font-mono" aria-hidden="true">{glyph}</span>}
 </a>

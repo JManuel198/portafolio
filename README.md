@@ -1,6 +1,6 @@
 # Manuel Jauregui — Portafolio
 
-Portafolio personal. Todos los proyectos se ven de un vistazo en la portada y cada uno tiene su propia página, que se puede compartir. Está diseñado primero para móvil.
+Portafolio para enseñar a clientes nuevos. La portada dice qué ofrezco y enseña los proyectos encendidos sobre fondo oscuro; cada uno tiene su propia página, que se puede compartir. Está diseñado primero para móvil.
 
 **Demo en vivo:** [manueljauregui.vercel.app](https://manueljauregui.vercel.app/)
 
@@ -8,8 +8,12 @@ Portafolio personal. Todos los proyectos se ven de un vistazo en la portada y ca
 
 - [Astro 7](https://astro.build) (sitio estático, sin JavaScript de framework en el cliente)
 - [Tailwind CSS v4](https://tailwindcss.com)
-- Space Grotesk (títulos), Inter (texto) y JetBrains Mono (datos), servidas desde el propio sitio con Fontsource
-- Sistema visual **Plano**: tokens en [`src/styles/global.css`](src/styles/global.css), con tema claro y tema oscuro "Plano noche", en morado
+- Schibsted Grotesk, servida desde el propio sitio con Fontsource
+- Sistema visual **Escaparate**: fondo casi negro y neutro, un solo color de acción (lila) y la luz de cada marca detrás de sus pantallas. Tokens en [`src/styles/global.css`](src/styles/global.css)
+
+## Textos y contacto
+
+El titular, los pasos de "Cómo trabajo" y los datos de contacto están en [`src/data/profile.ts`](src/data/profile.ts). Al poner tu número en `whatsapp` (solo cifras, con el código del país), todos los botones de contacto pasan del correo a WhatsApp.
 
 ## Correr localmente
 
@@ -26,9 +30,11 @@ npm run build    # genera dist/
 
 Cada proyecto es un archivo en [`src/content/projects/`](src/content/projects/). Copia uno parecido y cambia los datos. El nombre del archivo es su dirección: `coco-gifts.md` sale en `/proyectos/coco-gifts/`. Todos los campos están explicados en [`src/content.config.ts`](src/content.config.ts).
 
+`pitch` es la frase de la tarjeta, `color` la luz de su marca y `stage` su lugar entre las cinco pantallas de arriba (3 es el centro).
+
 | Captura | Campo | Tamaño |
 |---|---|---|
-| Tarjeta de la portada | `covers` | 780×1248 (teléfono de 390×624). Con dos, la tarjeta ocupa el doble |
+| Tarjeta de la portada | `covers` | Dos pantallas de teléfono. La primera sale también arriba del todo |
 | Pantallas de teléfono | `screens` | 780×1688 (390×844) |
 | Computadora | `desktop` | 16:10, de 1600 px o más |
 

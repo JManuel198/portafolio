@@ -1,72 +1,64 @@
 @import "tailwindcss";
 
-/* Tema oscuro "Plano noche": se activa con data-theme="dark" en <html> */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
-/* ---------- Tokens del sistema Plano, versión morada (tema claro) ----------
-   "blueprint" es el color de marca: aquí, violeta. */
+/* ---------- Escaparate de noche ----------
+   Fondo casi negro y neutro. La luz la ponen las pantallas de los proyectos:
+   cada uno trae su color en `color` (src/content/projects). Un solo color de acción, el lila. */
 @theme {
-  --color-paper: #f2f0f8;
-  --color-sheet: #ffffff;
-  --color-ink: #1e1238;
-  --color-body: #352b4f;
-  --color-muted: #635a78;
-  --color-line: #cfc8e0;
-  --color-dash: #a39bbd;
-  --color-grid-line: rgb(107 59 217 / 0.07);
-  --color-blueprint: #6b3bd9;
-  --color-blueprint-hover: #5329b8;
-  --color-on-blueprint: #ffffff;
-  --color-marker: #d9541a;
+  --color-paper: #0b0b0e;
+  --color-sheet: #16161b;
+  --color-ink: #f6f4fb;
+  --color-body: #cbc8d5;
+  --color-muted: #9b97a8;
+  --color-line: #2c2b35;
+  --color-accent: #bca7ff;
+  --color-accent-hover: #d6c9ff;
+  --color-on-accent: #160d2e;
 
-  --font-display: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
-  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
-
-  --spacing-grid: 24px;
+  --font-display: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
 }
 
-/* ---------- Tema oscuro "Plano noche" ---------- */
-[data-theme="dark"] {
-  --color-paper: #140b2b;
-  --color-sheet: #1e1440;
-  --color-ink: #eee9fa;
-  --color-body: #cec5e6;
-  --color-muted: #9d93ba;
-  --color-line: #382b63;
-  --color-dash: #4f3f85;
-  --color-grid-line: rgb(169 139 255 / 0.08);
-  --color-blueprint: #a98bff;
-  --color-blueprint-hover: #c4b0ff;
-  --color-on-blueprint: #140b2b;
-  --color-marker: #ff8a50;
-  color-scheme: dark;
+/* Ancho y márgenes comunes */
+@utility wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+
+  @media (width >= 64rem) {
+    padding-inline: 48px;
+  }
 }
 
-/* Cuadrícula de fondo: va solo sobre paper */
-@utility bg-grid {
-  background-color: var(--color-paper);
-  background-image:
-    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
-  background-size: var(--spacing-grid) var(--spacing-grid);
+@utility title-xl {
+  margin: 0;
+  font-size: clamp(2.2rem, 1.35rem + 3.6vw, 4.5rem);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+
+  /* Teléfonos: "Webs para negocios" cabe en una línea desde 360 px */
+  @media (width < 40rem) {
+    font-size: clamp(1.8rem, 9.1vw, 2.6rem);
+  }
 }
 
-/* Estilos mono de datos */
-@utility text-label {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.4;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+@utility title-lg {
+  margin: 0;
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 3.25rem);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-@utility text-meta {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.4;
-  letter-spacing: 0.02em;
+@utility title-md {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 /* Barra fija del teléfono, por encima del borde del sistema */
@@ -75,9 +67,14 @@
   inset: auto 0 0;
   z-index: 20;
   display: flex;
-  border-top: 1px solid var(--color-ink);
-  background: var(--color-sheet);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  gap: 8px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--color-line);
+  background: var(--color-paper);
+
+  @media (width >= 64rem) {
+    display: none;
+  }
 }
 
 /* Pantallas de teléfono: se deslizan en el móvil y van en fila en la computadora */
@@ -85,10 +82,10 @@
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 62vw;
-  gap: 12px;
+  gap: 14px;
   overflow-x: auto;
-  padding-inline: 16px;
-  scroll-padding-inline: 16px;
+  padding-inline: 20px;
+  scroll-padding-inline: 20px;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 
@@ -96,9 +93,9 @@
     scroll-snap-align: start;
   }
 
-  @media (width >= 64rem) {
+  @media (width >= 48rem) {
     grid-auto-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: 28px;
     padding-inline: 0;
     overflow: visible;
   }
@@ -106,31 +103,33 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scroll-padding-block: 16px calc(72px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-block: 24px calc(84px + env(safe-area-inset-bottom, 0px));
+    background: var(--color-paper);
   }
 
   body {
-    @apply bg-grid text-ink font-sans antialiased;
+    @apply bg-paper text-ink font-sans antialiased;
     overflow-wrap: break-word;
   }
 
   /* Deja sitio a la barra fija */
   body:has(.bar-bottom) {
     @media (width < 64rem) {
-      padding-bottom: calc(57px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(69px + env(safe-area-inset-bottom, 0px));
     }
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-blueprint);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--color-blueprint);
-    color: var(--color-on-blueprint);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -140,6 +139,7 @@
     *,
     *::before,
     *::after {
+      animation: none !important;
       transition-duration: 0.01ms !important;
     }
   }

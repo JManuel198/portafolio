@@ -7,7 +7,7 @@ import { mail, policy, profile, statusLabel } from '../data/profile';
 import { getProjects } from '../lib';
 
 const brands = (await getProjects()).filter((p) => ['propuesta', 'autorizado'].includes(p.data.status));
-const h2 = 'm-0 font-display text-2xl leading-tight font-semibold tracking-[-0.02em] lg:text-[28px]';
+const h2 = 'title-md';
 const p = 'mt-3 mb-0 text-base leading-relaxed text-pretty text-body lg:text-[17px]';
 ---
 
@@ -17,10 +17,10 @@ const p = 'mt-3 mb-0 text-base leading-relaxed text-pretty text-body lg:text-[17
   skip="#aviso"
 >
   <TopBar back />
-  <main id="aviso" class="mx-auto max-w-[1200px] px-4 pt-6 lg:px-12 lg:pt-12">
-    <h1 class="m-0 font-display text-[36px] leading-[1.02] font-semibold tracking-[-0.03em] lg:text-[56px]">Uso de marcas e imágenes</h1>
+  <main id="aviso" class="wrap pt-6 lg:pt-12">
+    <h1 class="title-xl">Uso de marcas e imágenes</h1>
 
-    <section class="mt-6 border border-line border-l-4 border-l-marker bg-sheet p-5 lg:mt-8 lg:p-8" aria-labelledby="retirar">
+    <section class="mt-6 rounded-[20px] bg-sheet p-5 lg:mt-8 lg:p-8" aria-labelledby="retirar">
       <h2 id="retirar" class={h2}>¿Es tu marca?</h2>
       <p class={`${p} max-w-[62ch]`}>
         Escríbeme y retiro el proyecto, cambio lo que me digas o dejo por escrito que tengo tu permiso. No tienes que dar explicaciones. Lo atiendo en un máximo de {policy.removal}.
@@ -30,7 +30,7 @@ const p = 'mt-3 mb-0 text-base leading-relaxed text-pretty text-body lg:text-[17
           brands.map(({ data }) => (
             <li class="flex flex-col gap-2 border-t border-line py-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
               <span>
-                <span class="block font-display text-lg font-semibold">{data.title}</span>
+                <span class="block text-lg font-semibold">{data.title}</span>
                 <span class="text-sm text-muted">{statusLabel[data.status]}</span>
               </span>
               <span class="grid grid-cols-2 gap-2 lg:flex">

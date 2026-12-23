@@ -1,0 +1,33 @@
+---
+import Button from './Button.astro';
+import { contact, profile } from '../data/profile';
+---
+
+<section id="contacto" class="wrap scroll-mt-6 pt-18 text-center lg:pt-36" aria-labelledby="contacto-titulo">
+  <h2 id="contacto-titulo" class="title-xl">¿Cómo se vería la tuya?</h2>
+  <p class="mx-auto mt-4 mb-0 max-w-[44ch] text-lg leading-relaxed text-balance text-body">Cuéntame qué vendes y pásame tu Instagram. Con eso empiezo.</p>
+  <div class="mx-auto mt-7 grid max-w-[420px] gap-2.5">
+    <Button href={contact.href} class="min-h-14">{contact.label}</Button>
+    <button type="button" data-copy={profile.email} class="min-h-13 cursor-pointer rounded-xl px-3 text-[16px] font-medium text-body ring-1 ring-line ring-inset hover:text-ink hover:ring-[#5a5768]">
+      <span data-copy-label>{profile.email}</span>
+    </button>
+  </div>
+  <p class="sr-only" role="status" data-copy-status></p>
+</section>
+
+<script>
+  // Tocar el correo lo copia: el botón de correo no hace nada si el equipo no tiene programa
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const label = document.querySelector<HTMLElement>('[data-copy-label]');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  button?.addEventListener('click', async () => {
+    const email = button.dataset.copy!;
+    try {
+      await navigator.clipboard.writeText(email);
+      label!.textContent = status!.textContent = 'Correo copiado';
+      setTimeout(() => { label!.textContent = email; status!.textContent = ''; }, 2000);
+    } catch {
+      getSelection()?.selectAllChildren(label!);
+    }
+  });
+</script>

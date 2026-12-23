@@ -1,8 +1,11 @@
 ---
 title: Sophia Moon
-order: 2
+order: 3
 kind: Web
 sector: Lecturas de tarot
+pitch: Una carta del día que invita a pedir la lectura.
+color: "#7c4fe0"
+stage: 3
 summary: Una sola página para sacar la carta del día y pedir una lectura de tarot por WhatsApp.
 points:
   - El visitante elige una de tres cartas, la voltea y puede llevar esa idea a su consulta.
@@ -14,7 +17,7 @@ status: propuesta
 owner: Sophia Moon
 sites:
   - { label: Ver la web, url: https://propuesta-sophiamoon.vercel.app }
-covers: [../../assets/projects/sophia-portada.webp]
+covers: [../../assets/projects/sophia-inicio.webp, ../../assets/projects/sophia-carta.webp]
 screens:
   - { image: ../../assets/projects/sophia-inicio.webp, alt: "Portada con tres cartas boca abajo sobre la luna" }
   - { image: ../../assets/projects/sophia-carta.webp, alt: "Carta de La Luna volteada, con su mensaje" }
